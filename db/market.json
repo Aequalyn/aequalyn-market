@@ -1,6 +1,6 @@
 {
-  "version": 13,
-  "updated": "2026-12-05T13:30:57Z",
+  "version": 14,
+  "updated": "2026-12-05T15:05:54Z",
   "items": [
     {
       "id": "nudu",
@@ -65,7 +65,7 @@
       "about": "A real, working Aequalyn QuickShell plugin giving you a GUI chat window for a fully local LLM",
       "license": "MIT",
       "repo": "https://github.com/nightdevil00/aequalyn-plugin-localllm",
-      "commit": "334a0e5e59b4852695b431999088968c60e8e5cb",
+      "commit": "234f530c109afddda29d081c47bebe8ee8edc23a",
       "preview": "",
       "by": "nightdevil00",
       "issue": 10,
