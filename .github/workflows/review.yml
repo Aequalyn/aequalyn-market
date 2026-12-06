@@ -38,3 +38,13 @@ jobs:
           git config user.name "aequalyn-market[bot]"
           git config user.email "aequalyn-market@users.noreply.github.com"
           tools/bot.sh review "$ISSUE" "$LABEL" "$ACTOR"
+      - name: Tell the website
+        # the bot's own push cannot start another workflow, so the site is told here
+        if: github.event.label.name == 'approved'
+        env:
+          SITE_DISPATCH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$SITE_DISPATCH_TOKEN" ]; then echo "no SITE_DISPATCH_TOKEN: the site picks this up at its daily build"; exit 0; fi
+          curl -fsS -X POST -H "Authorization: Bearer $SITE_DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Aequalyn/aequalyn-site/dispatches -d '{"event_type":"market-updated"}' \
+            || echo "the site could not be told; it picks this up at its daily build"

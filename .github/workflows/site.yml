@@ -1,0 +1,24 @@
+# A catalog change pushed by a person (a fix to a record, a re-pin) rebuilds the website at once.
+# Approvals tell it from review.yml, since the bot's own push does not start this workflow.
+#
+# Repository settings (Settings, Secrets and variables, Actions):
+#   secrets   SITE_DISPATCH_TOKEN   a fine-grained token with Contents: read and write on
+#                                   aequalyn-site; without it the site follows at its daily build
+name: Tell the website
+on:
+  push:
+    branches: [main]
+    paths: [db/market.json]
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch market-updated to aequalyn-site
+        env:
+          SITE_DISPATCH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$SITE_DISPATCH_TOKEN" ]; then echo "no SITE_DISPATCH_TOKEN: the site picks this up at its daily build"; exit 0; fi
+          curl -fsS -X POST -H "Authorization: Bearer $SITE_DISPATCH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Aequalyn/aequalyn-site/dispatches -d '{"event_type":"market-updated"}'
