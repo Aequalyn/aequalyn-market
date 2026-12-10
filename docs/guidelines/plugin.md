@@ -108,8 +108,12 @@ aequalyn-plugin-<id>/
   network, environment, `KitHost`/`KitStore`/`KitRun`, `Hyprland`, code built from text,
   nor a picture or file `source` made while it runs. The halves talk through `KitChannel`:
   the worker `publish(obj)`es and handles `onCommand`, the display reads `state` and
-  `send(name, args)`s. A `screen` or `key` plugin that is not split runs in the shell with
-  full access: every Store badges it **Full access** and asks the user for an explicit yes.
+  `send(name, args)`s. A `screen` or `key` plugin that is not split would run in the shell with
+  full access: the Market no longer takes one (the check says how to box or split it), and
+  a Store badges any already installed **Full access** and asks for an explicit yes.
+- **The theme is yours to follow or not.** Your widget gets `bar.theme`, your main file
+  `theme`: the colours the shell wears. Use them, or your own, or offer the choice in your
+  settings (as dev-stats does with its grid colour).
 - `needs` (for `background`, or a split plugin's worker) is what your plugin's wall lets through. Its own process
   starts with an empty home, no network, no D-Bus, no Hyprland socket and none of the shell's
   IPC; `~/.local/state/aequalyn/<id>/` is always yours to write. Declare the rest:
