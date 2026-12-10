@@ -94,6 +94,13 @@ aequalyn-plugin-<id>/
   `bar.toggleWidgetPopup("<id>", screen)`. A `background` plugin has none: it runs in its
   sandbox.
 - `icon` is a Nerd Font codepoint, as the shell's own `PluginInfo.js` uses.
+- `needs` (only for `background`) is what your plugin's wall lets through. Its own process
+  starts with an empty home, no network, no D-Bus, no Hyprland socket and none of the shell's
+  IPC; `~/.local/state/aequalyn/<id>/` is always yours to write. Declare the rest:
+  `"needs": { "network": true, "notify": true, "files": ["~/Music:read", "~/Notes:write"] }`.
+  Folders are under the home; keys, logins, browsers, Aequalyn's own folders and the
+  session's start-up files are never given, and asking for them fails the check. Every
+  Store shows your `needs` before installing you.
 
 **`Preview.qml`** is the contract the Store relies on: an `Item` about 360×220 that
 exposes a `theme` property and draws your plugin's own look with nothing else — no
@@ -182,9 +189,10 @@ The battery, run at your pinned commit — and again at every update commit:
   so it must be inert.
 - A user's Store installs at the commit that was checked — never at a branch head —
   so what was reviewed is exactly what runs.
-- **A person reads every plugin.** A plugin runs as the user — inside the shell, or in
-  its own process for `background` — with no file or network limit yet, so every
-  submission gets `security-review`, whatever the greps found.
+- **A person reads every plugin.** A `screen` or `key` plugin runs inside the shell with
+  the user's rights; a `background` one runs behind its wall (bubblewrap and a seccomp
+  filter), held to its `needs`. Either way every submission gets `security-review`,
+  whatever the greps found: the reviewer checks that the `needs` fit what it does.
 - **What it can do is said out loud.** The report lists what the check read from your
   code — files, programs (fixed or picked while running), the internet, servers on this
   computer, saved logins, code built from text, clipboard, screen, input, windows — and
