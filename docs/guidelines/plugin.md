@@ -182,3 +182,11 @@ The battery, run at your pinned commit — and again at every update commit:
   so it must be inert.
 - A user's Store installs at the commit that was checked — never at a branch head —
   so what was reviewed is exactly what runs.
+- **A person reads every plugin.** A plugin runs as the user — inside the shell, or in
+  its own process for `background` — with no file or network limit yet, so every
+  submission gets `security-review`, whatever the greps found.
+- **What it can do is said out loud.** The report lists what the check read from your
+  code — files, programs (fixed or picked while running), the internet, servers on this
+  computer, saved logins, code built from text, clipboard, screen, input, windows — and
+  every Store shows the same list before installing your plugin. Words glued out of tiny
+  pieces are flagged as hiding: write plainly, so what your plugin does shows.
