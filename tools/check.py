@@ -164,6 +164,26 @@ def check_app(repo, commit):
         return True, "PKGBUILD, sources, README.md and icon.png are in order"
 
 
+def full_access(repo, commit):
+    """Why a plugin cannot go in (empty: it can): a screen or key plugin without a worker
+    would run inside the shell with full access. The Market takes boxed plugins (background,
+    with a boxed widget and KitBoxPanel) and split ones (a worker behind the wall) only."""
+    with tempfile.TemporaryDirectory() as tmp:
+        for c in (["git", "init", "-q"], ["git", "remote", "add", "origin", repo],
+                  ["git", "fetch", "-q", "--depth", "1", "origin", commit], ["git", "checkout", "-q", "FETCH_HEAD"]):
+            if run(c, cwd=tmp).returncode:
+                return "its plugin.json could not be read here"
+        try:
+            man = json.loads((Path(tmp) / "plugin.json").read_text())
+        except Exception:
+            return ""                # aequalyn-store check has said what is wrong with it already
+    if man.get("group") in ("screen", "key") and not man.get("worker"):
+        return ("it would run inside the shell with full access: make it boxed (group \"background\", "
+                "\"widget\" and \"slot\" for the bar, KitBoxPanel for a panel) or split (a \"worker\"); "
+                "see docs/guidelines/plugin.md")
+    return ""
+
+
 def security(kind, repo, commit):
     """why a reviewer must read the code before it goes out (empty: nothing runs)"""
     if kind == "app":
@@ -280,6 +300,10 @@ def main():
                 why_not, rewritten = history(old["repo"] if old else repo, commit, old["commit"] if old else "")
             if why_not:
                 ok, lines = False, lines + ["", why_not]
+    if ok and kind == "plugin":
+        boxed_not = full_access(repo, commit)
+        if boxed_not:
+            ok, lines = False, lines + ["", boxed_not]
     if not re.fullmatch(r"[0-9a-f]{40}", commit):
         commit = ""                  # the form's own text: never repeated in the line the bot reads back
     print(f"<!-- aequalyn-market pinned:{commit} issue:{issue_hash} -->")
