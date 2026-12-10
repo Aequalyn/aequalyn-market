@@ -94,6 +94,13 @@ aequalyn-plugin-<id>/
   `bar.toggleWidgetPopup("<id>", screen)`. A `background` plugin has none: it runs in its
   sandbox.
 - `icon` is a Nerd Font codepoint, as the shell's own `PluginInfo.js` uses.
+- **Boxed** (the recommended way): make it a `background` plugin and it runs whole behind
+  its wall, with full QML for anything you imagine, and still shows itself: `"widget":
+  "Widget.qml", "slot": {"width": 16..400}` draws your widget over a slot the bar keeps
+  for it (`bar.theme`, `bar.vertical`, `bar.call(name)`); `KitBoxPanel` opens a quick panel
+  under that slot; `aequalyn-watchdog plugin-call <id> <function>` is the command users
+  bind to a key. A crash leaves an empty slot; it can never cover the screen, grab the
+  keyboard, capture the screen or type for anyone (its Wayland gatekeeper).
 - `worker` (optional, `screen` or `key` only) splits your plugin: `"worker": "Worker.qml"`
   (and anything in a `worker/` folder) runs behind the wall with your `needs`; the rest is
   your display half, in the shell, and may only show things — QtQuick, Quickshell's window
