@@ -94,7 +94,16 @@ aequalyn-plugin-<id>/
   `bar.toggleWidgetPopup("<id>", screen)`. A `background` plugin has none: it runs in its
   sandbox.
 - `icon` is a Nerd Font codepoint, as the shell's own `PluginInfo.js` uses.
-- `needs` (only for `background`) is what your plugin's wall lets through. Its own process
+- `worker` (optional, `screen` or `key` only) splits your plugin: `"worker": "Worker.qml"`
+  (and anything in a `worker/` folder) runs behind the wall with your `needs`; the rest is
+  your display half, in the shell, and may only show things — QtQuick, Quickshell's window
+  types, `root:/plugins/kit` and `root:/i18n`; no `Process`, `FileView`, `execDetached`,
+  network, environment, `KitHost`/`KitStore`/`KitRun`, `Hyprland`, code built from text,
+  nor a picture or file `source` made while it runs. The halves talk through `KitChannel`:
+  the worker `publish(obj)`es and handles `onCommand`, the display reads `state` and
+  `send(name, args)`s. A `screen` or `key` plugin that is not split runs in the shell with
+  full access: every Store badges it **Full access** and asks the user for an explicit yes.
+- `needs` (for `background`, or a split plugin's worker) is what your plugin's wall lets through. Its own process
   starts with an empty home, no network, no D-Bus, no Hyprland socket and none of the shell's
   IPC; `~/.local/state/aequalyn/<id>/` is always yours to write. Declare the rest:
   `"needs": { "network": true, "notify": true, "files": ["~/Music:read", "~/Notes:write"] }`.
@@ -190,8 +199,9 @@ The battery, run at your pinned commit — and again at every update commit:
 - A user's Store installs at the commit that was checked — never at a branch head —
   so what was reviewed is exactly what runs.
 - **A person reads every plugin.** A `screen` or `key` plugin runs inside the shell with
-  the user's rights; a `background` one runs behind its wall (bubblewrap and a seccomp
-  filter), held to its `needs`. Either way every submission gets `security-review`,
+  the user's rights unless it is split; a `background` one, and a split plugin's worker,
+  run behind the wall (bubblewrap and a seccomp filter), held to their `needs`. Split
+  when you can: users see Full access, and a reviewer reads a full-access plugin closely. Either way every submission gets `security-review`,
   whatever the greps found: the reviewer checks that the `needs` fit what it does.
 - **What it can do is said out loud.** The report lists what the check read from your
   code — files, programs (fixed or picked while running), the internet, servers on this
