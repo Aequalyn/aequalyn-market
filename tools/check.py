@@ -176,7 +176,8 @@ def security(kind, repo, commit):
             if run(c, cwd=tmp).returncode:
                 return ["its files could not be read here"]
         root = Path(tmp)
-        why = []
+        # a plugin runs as the user whatever it shows: someone reads every one
+        why = ["it runs as the user"] if kind == "plugin" else []
         files = [p for p in root.rglob("*") if p.is_file() and not p.is_symlink() and ".git" not in p.relative_to(root).parts]
         if kind == "look":
             if any(p.suffix == ".qml" for p in files):
