@@ -2,13 +2,13 @@
   "id": "dev-stats",
   "kind": "plugin",
   "name": "Dev stats",
-  "about": "Your GitHub and GitLab contributions: the last days on the bar, the year in its panel.",
+  "about": "Your GitHub and GitLab contributions: the last days on the bar, the year in its panel. Runs boxed, behind its wall.",
   "license": "MIT",
   "repo": "https://github.com/qempexe/aequalyn-plugin-dev-stats",
-  "commit": "cbc249c374c0dba0d85d9f808040c1fc2af84efb",
-  "preview": "https://raw.githubusercontent.com/qempexe/aequalyn-plugin-dev-stats/cbc249c374c0dba0d85d9f808040c1fc2af84efb/preview.png",
+  "commit": "44f84dfae8ee469ddb8b4854b300377ee6f82b71",
+  "preview": "https://raw.githubusercontent.com/qempexe/aequalyn-plugin-dev-stats/44f84dfae8ee469ddb8b4854b300377ee6f82b71/preview.png",
   "by": "qempexe",
   "issue": 7,
-  "approved": "2026-11-24",
+  "approved": "2026-12-10",
   "approvedBy": "qempexe"
 }
