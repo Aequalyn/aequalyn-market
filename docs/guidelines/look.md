@@ -40,14 +40,40 @@ aequalyn-look-<id>/
     "bar":    { "shape": "islands", "ends": "capsule", "radius": 10, "surface": "frost", "fill": "glass" },
     "dock":   { "ends": "capsule", "surface": "frost", "fill": "glass", "opacity": 85 },
     "cursor": { "shape": "arrow", "size": 28 },
+    "panels": { "all": { "ends": "harbour-night/wave", "surface": "frost" }, "cc": { "ornaments": "studs" } },
     "lock":   "lock.conf",
     "sleep":  { "lockMinutes": 10, "screenOffMinutes": 12, "suspendMinutes": 30 },
     "sddm":   "sddm/"
+  },
+  "parts": {
+    "ends":      [ { "id": "wave", "label": "Wave", "points": [[0.5, 1], [0.1, 0.75], [0.4, 0.5], [0.1, 0.25], [0.5, 0]] } ],
+    "surfaces":  [ { "id": "tide", "label": "Tide", "fill": 1,
+                     "layers": [ { "type": "gradient", "from": "bg", "to": "accent", "angle": 30, "alpha": 0.35 },
+                                 { "type": "dots", "color": "light", "size": 7, "alpha": 0.25 } ] } ],
+    "ornaments": [ { "id": "shell", "label": "Shell", "mark": "star", "at": "corners", "size": 5 } ]
   }
 }
 ```
 
-- `pieces` holds one or more of `bar`, `dock`, `cursor`, `lock`, `sleep`, `sddm`.
+- `pieces` holds one or more of `bar`, `dock`, `cursor`, `panels`, `lock`, `sleep`, `sddm`
+  (a look of `parts` alone needs none).
+- `panels` dresses the panels (quick panel, widget panels, Control Center, Store,
+  launchers, notifications, OSD, power menu, dialogs, keybinds, welcome, installer): one
+  flat object for all of them, or one per kind (`all`, `quick`, `widgets`, `launchers`,
+  `notifications`, `osd`, `power`, `dialogs`, `cc`, `store`, `keybinds`, `welcome`,
+  `installer`). It replaces the panel look whole.
+- `parts` brings new ends, surfaces and ornaments as data, never code: up to 12 of each,
+  ids of lowercase letters, digits and dashes, labels up to 32 characters. While the look
+  is installed they are tiles next to the built-in ones for anything (bar, docks, panels),
+  saved as `<look id>/<part id>`; removed, a value naming one falls back to the default.
+  - an end: `points`, 2 to 24 `[u, v]` from the bottom (`v` 1) to the top (`v` 0), `u`
+    how deep (0 to 1 of the end's depth), joined by straight lines;
+  - a surface: `fill` (0 to 1) and 1 to 6 `layers`: `gradient` (`from`, `to`, `angle`),
+    `stripes` / `dots` / `grid` (`color`, `size` 2 to 64, as on a bar 32 px thick) or
+    `highlight` (`side` top or bottom), each with an `alpha`; colours are `bg`, `accent`,
+    `text`, `light` or `dark` of the theme, never a fixed one;
+  - an ornament: a `mark` (`dot`, `ring`, `diamond`, `star`, `cross`) at the `corners`,
+    `sides` or `ends`, `size` 1 to 12.
 - `bar`, `dock` and `cursor` are flat objects of the shell's own keys: the bar and dock
   keys of `style/Style.js` and `style/BarLooks.js`, Plume's look keys (an export from
   `qs ipc call plume exportLook` is the easiest start). Unknown keys are dropped, and
