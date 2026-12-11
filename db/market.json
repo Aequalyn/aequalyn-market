@@ -1,6 +1,6 @@
 {
-  "version": 16,
-  "updated": "2026-12-10T16:09:07Z",
+  "version": 17,
+  "updated": "2026-12-11T03:18:44Z",
   "items": [
     {
       "id": "nudu",
@@ -51,11 +51,11 @@
       "about": "Your GitHub and GitLab contributions: the last days on the bar, the year in its panel. Runs boxed, behind its wall.",
       "license": "MIT",
       "repo": "https://github.com/qempexe/aequalyn-plugin-dev-stats",
-      "commit": "44f84dfae8ee469ddb8b4854b300377ee6f82b71",
-      "preview": "https://raw.githubusercontent.com/qempexe/aequalyn-plugin-dev-stats/44f84dfae8ee469ddb8b4854b300377ee6f82b71/preview.png",
+      "commit": "9acb92f113d149dc986d73c9d72113eae754f699",
+      "preview": "https://raw.githubusercontent.com/qempexe/aequalyn-plugin-dev-stats/9acb92f113d149dc986d73c9d72113eae754f699/preview.png",
       "by": "qempexe",
       "issue": 7,
-      "approved": "2026-12-10",
+      "approved": "2026-12-11",
       "approvedBy": "qempexe"
     },
     {
