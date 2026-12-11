@@ -5,10 +5,10 @@
   "about": "A real, working Aequalyn QuickShell plugin giving you a GUI chat window for a fully local LLM",
   "license": "MIT",
   "repo": "https://github.com/nightdevil00/aequalyn-plugin-localllm",
-  "commit": "c97e4d0d7330d9d43ec5bbdcbe0f2bca2f1928fc",
-  "preview": "https://raw.githubusercontent.com/nightdevil00/aequalyn-plugin-localllm/c97e4d0d7330d9d43ec5bbdcbe0f2bca2f1928fc/preview.png",
+  "commit": "95ed87612f129682aeb6eea96d9d107bf706bfd4",
+  "preview": "https://raw.githubusercontent.com/nightdevil00/aequalyn-plugin-localllm/95ed87612f129682aeb6eea96d9d107bf706bfd4/preview.png",
   "by": "nightdevil00",
-  "issue": 13,
+  "issue": 14,
   "approved": "2026-12-11",
   "approvedBy": "nightdevil00"
 }
