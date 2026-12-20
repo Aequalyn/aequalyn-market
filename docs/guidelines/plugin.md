@@ -108,7 +108,7 @@ aequalyn-plugin-<id>/
   network, environment, `KitHost`/`KitStore`/`KitRun`, `Hyprland`, code built from text,
   nor a picture or file `source` made while it runs. The halves talk through `KitChannel`:
   the worker `publish(obj)`es and handles `onCommand`, the display reads `state` and
-  `send(name, args)`s. A `screen` or `key` plugin that is not split would run in the shell with
+  `send(name, args)`s. Windows and workspaces come from `KitCompositor` (see `needs`). A `screen` or `key` plugin that is not split would run in the shell with
   full access: the Market no longer takes one (the check says how to box or split it), and
   a Store badges any already installed **Full access** and asks for an explicit yes.
 - **The theme is yours to follow or not.** Your widget gets `bar.theme`, your main file
@@ -121,6 +121,16 @@ aequalyn-plugin-<id>/
   Folders are under the home; keys, logins, browsers, Aequalyn's own folders and the
   session's start-up files are never given, and asking for them fails the check. Every
   Store shows your `needs` before installing you.
+- `"compositor": "read"` or `"manage"` in `needs` is the way to your windows and workspaces,
+  never the compositor's socket: the watchdog holds that and hands over only a safe slice,
+  through `KitCompositor` (same `pluginId` in the worker and the display half). `read` gives
+  `workspaces`, `windows` (app id, workspace, place, size, focus) and `focusedWindow`;
+  window titles only with `"titles": true` as well, since they can be private. `manage` adds
+  `focus(id)`, `move(id, workspace)`, `showWorkspace(workspace)` and `launch(app, workspace)`
+  (an installed app's desktop id). The watchdog checks each request against what is on
+  screen, carries out at most 5 a second, and only within 3 seconds of someone using your
+  display half: a worker alone cannot move anything. Hyprland and niri; on labwc
+  `available` is false. Ask for the least you use: the reviewer checks it.
 
 **`Preview.qml`** is the contract the Store relies on: an `Item` about 360×220 that
 exposes a `theme` property and draws your plugin's own look with nothing else — no
