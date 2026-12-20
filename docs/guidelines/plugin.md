@@ -124,10 +124,13 @@ aequalyn-plugin-<id>/
 - `"compositor": "read"` or `"manage"` in `needs` is the way to your windows and workspaces,
   never the compositor's socket: the watchdog holds that and hands over only a safe slice,
   through `KitCompositor` (same `pluginId` in the worker and the display half). `read` gives
-  `workspaces`, `windows` (app id, workspace, place, size, focus) and `focusedWindow`;
-  window titles only with `"titles": true` as well, since they can be private. `manage` adds
-  `focus(id)`, `move(id, workspace)`, `showWorkspace(workspace)` and `launch(app, workspace)`
-  (an installed app's desktop id). The watchdog checks each request against what is on
+  `workspaces` (with their `index` on their output), `windows` (app id, workspace, place,
+  size, focus, urgency) and `focusedWindow`; window titles only with `"titles": true` as well,
+  since they can be private. `manage` adds `focus(id)`, `move(id, workspace)`, `close(id)`,
+  `showWorkspace(workspace)`, `launch(app, workspace)` (an installed app's desktop id),
+  `openLauncher(workspace)` (Aequalyn's own app launcher there: the user picks), and on niri
+  `orderWorkspace(workspace, index)` and `place(id, index)` (a window's column); `can(action)`
+  says what the desktop does. The watchdog checks each request against what is on
   screen, carries out at most 5 a second, and only within 3 seconds of someone using your
   display half: a worker alone cannot move anything. Hyprland and niri; on labwc
   `available` is false. Ask for the least you use: the reviewer checks it.
