@@ -1,0 +1,14 @@
+{
+  "id": "aequalyn-minimap",
+  "kind": "plugin",
+  "name": "Aequalyn Minimap",
+  "about": "A left rail with every workspace and its open windows: click to focus, drag to move, plus to launch an app there.",
+  "license": "BSD-3-Clause",
+  "repo": "https://github.com/nightdevil00/aequalyn-plugin-aequalyn-minimap",
+  "commit": "b97ee8f300155a10c9233e42d140ee773d29bcea",
+  "preview": "https://raw.githubusercontent.com/nightdevil00/aequalyn-plugin-aequalyn-minimap/b97ee8f300155a10c9233e42d140ee773d29bcea/preview.png",
+  "by": "nightdevil00",
+  "issue": 16,
+  "approved": "2026-12-22",
+  "approvedBy": "qempexe"
+}
