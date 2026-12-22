@@ -1,0 +1,14 @@
+{
+  "id": "pony-yt",
+  "kind": "plugin",
+  "name": "Pony YT",
+  "about": "Download video and audio with yt-dlp from the bar: queue, playlists, history and offline Whisper subtitles. Runs boxed, behind its wall.",
+  "license": "MIT",
+  "repo": "https://github.com/nightdevil00/aequalyn-plugin-pony-yt",
+  "commit": "149fb23ed7e800e5c6f0bda283c7a6c0add7e73c",
+  "preview": "https://raw.githubusercontent.com/nightdevil00/aequalyn-plugin-pony-yt/149fb23ed7e800e5c6f0bda283c7a6c0add7e73c/preview.png",
+  "by": "nightdevil00",
+  "issue": 17,
+  "approved": "2026-12-22",
+  "approvedBy": "nightdevil00"
+}
