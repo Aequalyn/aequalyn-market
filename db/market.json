@@ -1,6 +1,6 @@
 {
-  "version": 26,
-  "updated": "2026-12-22T21:15:55Z",
+  "version": 27,
+  "updated": "2026-12-23T00:00:33Z",
   "items": [
     {
       "id": "nudu",
@@ -93,12 +93,12 @@
       "about": "Download video and audio with yt-dlp from the bar: queue, playlists, history and offline Whisper subtitles. Runs boxed, behind its wall.",
       "license": "MIT",
       "repo": "https://github.com/nightdevil00/aequalyn-plugin-pony-yt",
-      "commit": "11837da1c9b009d7dcaf99841d961d527f83ca81",
-      "preview": "https://raw.githubusercontent.com/nightdevil00/aequalyn-plugin-pony-yt/11837da1c9b009d7dcaf99841d961d527f83ca81/preview.png",
+      "commit": "529fe5bb4a8aee72eb196b6ac39fd1058d458329",
+      "preview": "https://raw.githubusercontent.com/nightdevil00/aequalyn-plugin-pony-yt/529fe5bb4a8aee72eb196b6ac39fd1058d458329/preview.png",
       "by": "nightdevil00",
-      "issue": 19,
-      "approved": "2026-12-22",
-      "approvedBy": "nightdevil00"
+      "issue": 20,
+      "approved": "2026-12-23",
+      "approvedBy": "qempexe"
     },
     {
       "id": "lichen",
