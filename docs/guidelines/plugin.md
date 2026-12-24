@@ -134,6 +134,11 @@ aequalyn-plugin-<id>/
   screen, carries out at most 5 a second, and only within 3 seconds of someone using your
   display half: a worker alone cannot move anything. Hyprland and niri; on labwc
   `available` is false. Ask for the least you use: the reviewer checks it.
+- `"sound": true` in `needs` (split plugins, Aequalyn 0.1.19.0 or newer) lets your display half
+  follow the sound playing with `KitSound`: how loud it is, in 6 to 64 bands, never the sound
+  itself. It listens only while a media player plays, unless you ask for `always`: offer that
+  as a switch, off at first. `KitVisualizer` draws Now Playing's visuals from it, and `KitLook`
+  has the look of the bar, the panels, the docks and the theme to follow.
 
 **`Preview.qml`** is the contract the Store relies on: an `Item` about 360×220 that
 exposes a `theme` property and draws your plugin's own look with nothing else — no
