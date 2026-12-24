@@ -1,0 +1,14 @@
+{
+  "id": "cava-wallpaper",
+  "kind": "plugin",
+  "name": "Cava Wallpaper",
+  "about": "Your music as bars on the wallpaper, on one to four sides of the monitors you pick, in Now Playing's visuals or your own, with a frame that follows the theme, the bar, the panels or the dock.",
+  "license": "GPL-3.0",
+  "repo": "https://github.com/qempexe/aequalyn-plugin-cava-wallpaper",
+  "commit": "1663307c1dfedce3b80244fc3dadedea6beef5e7",
+  "preview": "https://raw.githubusercontent.com/qempexe/aequalyn-plugin-cava-wallpaper/1663307c1dfedce3b80244fc3dadedea6beef5e7/preview.png",
+  "by": "qempexe",
+  "issue": 22,
+  "approved": "2026-12-24",
+  "approvedBy": "qempexe"
+}
