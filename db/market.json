@@ -1,6 +1,6 @@
 {
-  "version": 30,
-  "updated": "2026-12-24T22:03:25Z",
+  "version": 31,
+  "updated": "2026-12-24T22:13:29Z",
   "items": [
     {
       "id": "nudu",
@@ -65,10 +65,10 @@
       "about": "Your music as bars on the wallpaper, on one to four sides of the monitors you pick, in Now Playing's visuals or your own, with a frame that follows the theme, the bar, the panels or the dock.",
       "license": "GPL-3.0",
       "repo": "https://github.com/qempexe/aequalyn-plugin-cava-wallpaper",
-      "commit": "504b71aa9247abea008d9f265c888c91b68b41e1",
-      "preview": "https://raw.githubusercontent.com/qempexe/aequalyn-plugin-cava-wallpaper/504b71aa9247abea008d9f265c888c91b68b41e1/preview.png",
+      "commit": "d78d67390ce3f520f5cf24d7b81d58171223413c",
+      "preview": "https://raw.githubusercontent.com/qempexe/aequalyn-plugin-cava-wallpaper/d78d67390ce3f520f5cf24d7b81d58171223413c/preview.png",
       "by": "qempexe",
-      "issue": 24,
+      "issue": 25,
       "approved": "2026-12-24",
       "approvedBy": "qempexe"
     },
