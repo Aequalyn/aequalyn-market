@@ -166,8 +166,8 @@ folder; your `Component.onDestruction` has already stopped everything you starte
 your `label` and `about` as you wrote them, and your windows say what you make them say,
 even where they use the shell's own parts (`CcButton`, `CcRow`, `KitPanel`...). To speak
 more languages than one, Aequalyn's or any others, read `Tr.lang` (`import "root:/i18n"`:
-`en`, `ro`, `nl`, `fr` or `es`, following Control center → System → Language) and show your
-own texts for it; they stay inside your plugin.
+`en`, `ro`, `nl`, `fr`, `es`, `de`, `pt`, `pl`, `sv`, `no`, `da` or `fi`, following Control
+center → System → Language) and show your own texts for it; they stay inside your plugin.
 
 ## 4. What not to do
 
