@@ -4,6 +4,8 @@ The catalog every Aequalyn Store reads: plugins, themes, cursors, wallpaper pack
 and apps from source that others published, each reviewed and pinned to the commit that
 was checked.
 
+![The Market in the Store](https://raw.githubusercontent.com/Aequalyn/aequalyn-shell/main/common/docs/screenshots/store-market.jpg)
+
 ## Publish
 
 1. Read the guidelines for your kind in [`docs/guidelines/`](docs/guidelines/):
