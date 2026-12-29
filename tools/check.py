@@ -24,7 +24,7 @@ KINDS = {"plugin", "theme", "cursor", "wallpaper", "look", "app"}
 
 
 def field(body, label):
-    m = re.search(r"### " + re.escape(label) + r"\s*\n+(.*?)(?=\n### |\Z)", body, re.S)
+    m = re.search(r"(?:^|\n)### " + re.escape(label) + r"[ \t]*\r?\n+(.*?)(?=\n### |\Z)", body, re.S)
     v = m.group(1).strip() if m else ""
     # a field left empty: the next heading is not its value
     return "" if v == "_No response_" or v.startswith("### ") else v
@@ -78,8 +78,12 @@ def same_repo(a, b):
     """one repository, however its URL is written"""
     def plain(u):
         u = re.sub(r"(\.git)?/*$", "", u.strip())
+        m = re.match(r"^(https://)([^/]+)(/.*)?$", u, re.I)
+        if not m:
+            return u
+        scheme, host, rest = m.group(1).lower(), m.group(2).lower(), m.group(3) or ""
         # GitHub does not mind the case; another host may
-        return u.lower() if u.lower().startswith("https://github.com/") else u
+        return scheme + host + (rest.lower() if host == "github.com" else rest)
     return plain(a) == plain(b)
 
 

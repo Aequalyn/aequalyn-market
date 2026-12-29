@@ -204,5 +204,13 @@ with tempfile.TemporaryDirectory() as tmp:
     labels, state, said = issue("[wallpaper] Dusk", "bob", form(Repository="https://github.com/bob/aequalyn-wallpapers-dusk", Commit="", Name="Dusk", About="x", License="MIT"))
     ok(state == "closed" and "wallpaper:dusk" in catalog(), f"a wallpaper pack's repository: {said[-200:]}")
 
+    # direct unit checks for field() heading anchoring and same_repo() host normalization
+    sys.path.insert(0, str(ROOT / "tools"))
+    import check as market_check
+    ok(market_check.field("#### Repository\n\nFAKE\n\n### Repository\n\nREAL", "Repository") == "REAL", "field() ignores deeper headings")
+    ok(market_check.field("### Repository\r\n\r\nhttps://github.com/a/b\r\n### Name\r\n\r\nX", "Repository") == "https://github.com/a/b", "field() handles CRLF")
+    ok(market_check.same_repo("https://GitLab.com/ann/foo", "https://gitlab.com/ann/foo"), "same_repo() lowercases non-GitHub hosts")
+    ok(not market_check.same_repo("https://GitLab.com/ann/Foo", "https://gitlab.com/ann/foo"), "same_repo() preserves non-GitHub path case")
+
 print(f"market: {fails} failures")
 sys.exit(1 if fails else 0)
